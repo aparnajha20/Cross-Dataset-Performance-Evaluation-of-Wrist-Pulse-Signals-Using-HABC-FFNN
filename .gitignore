@@ -1,0 +1,15 @@
+# Raw MIMIC PERform datasets (~1.91 GB total; excluded from Git due to repository size limits)
+mimic_perform_af_csv/
+mimic_perform_non_af_csv/
+mimic_perform_test_all_csv/
+mimic_perform_train_all_csv/
+
+# Empty placeholder file
+HABCFFNN
+
+# Python / Jupyter / OS artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
