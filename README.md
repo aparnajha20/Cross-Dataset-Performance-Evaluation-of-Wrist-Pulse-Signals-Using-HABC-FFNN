@@ -5,6 +5,7 @@ Evaluation results, trained model weights, extracted window features, and visual
 ## Repository Contents
 
 ```text
+├── HABC_FFNN.ipynb
 ├── HABC_FFNN_results/
 │   ├── figures/
 │   │   ├── fig1_ppg_extraction.png
@@ -21,6 +22,20 @@ Evaluation results, trained model weights, extracted window features, and visual
 ├── .gitignore
 └── README.md
 ```
+
+## Notebook & Pipeline (`HABC_FFNN.ipynb`)
+
+`HABC_FFNN.ipynb` implements the end-to-end AF detection pipeline on PPG signals:
+1. **PPG extraction & pre-processing:** Bandpass filtering (0.5–8.0 Hz at 125 Hz), 30-second window segmentation, and signal quality checks.
+2. **Feature extraction:** Computes 34 hand-crafted rhythm, morphology, statistical, and spectral features per 30-second window.
+3. **Model training & evaluation:** Runs 5-fold subject-wise cross-validation (×3 repeats, 15 rounds) comparing `HABC-FFNN` (ABC feature selection → ABC weight initialization → back-propagation fine-tuning) against 5 baseline models.
+4. **Final model & extra recordings:** Trains the final model on all 35 labelled patients (selecting 11 features and 32 hidden neurons), saves `habc_ffnn_final_model.npz`, and evaluates on 400 unlabelled clinical recordings (`train_all` / `test_all`).
+
+### Dependencies
+- Python 3
+- `numpy`, `pandas`, `matplotlib`, `scipy`, `scikit-learn`
+
+Set `DATA_FOLDER` at the top of `HABC_FFNN.ipynb` to your local (or Google Drive) folder containing the MIMIC PERform CSV/ZIP datasets before running.
 
 ## Cross-Validation Results
 
